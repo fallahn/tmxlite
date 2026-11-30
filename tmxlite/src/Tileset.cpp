@@ -441,6 +441,16 @@ void Tileset::parseTileNode(const pugi::xml_node& node, Map* map)
             {
                 tile.imageSize.y = child.attribute("height").as_uint();
             }
+
+            //since Tiled 1.9 a tile in an image collection can use part
+            //of its image, written as x, y, width and height on the tile
+            const auto width = node.attribute("width").as_uint();
+            const auto height = node.attribute("height").as_uint();
+            if (width != 0 && height != 0)
+            {
+                tile.imagePosition = tmx::Vector2u(node.attribute("x").as_uint(), node.attribute("y").as_uint());
+                tile.imageSize = tmx::Vector2u(width, height);
+            }
         }
         else if (name == "animation")
         {
