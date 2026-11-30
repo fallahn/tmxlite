@@ -289,6 +289,34 @@ void testTextObjects()
     CHECK_EQ(objects[2].getText().colour, tmx::Colour(0, 255, 0, 128));
 }
 
+void testImageCollectionTiles()
+{
+    tmx::Map map;
+    if (!map.load("maps/collection.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/collection.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    const auto& tileset = map.getTilesets()[0];
+
+    //Tiled writes the part of the image that the tile uses on the tile
+    const auto* tile = tileset.getTile(1);
+    CHECK_EQ(tile != nullptr, true);
+    CHECK_EQ(tile->imagePosition.x, 64u);
+    CHECK_EQ(tile->imagePosition.y, 128u);
+    CHECK_EQ(tile->imageSize.x, 128u);
+    CHECK_EQ(tile->imageSize.y, 192u);
+
+    //and leaves it out when the tile uses the whole image
+    tile = tileset.getTile(2);
+    CHECK_EQ(tile != nullptr, true);
+    CHECK_EQ(tile->imagePosition.x, 0u);
+    CHECK_EQ(tile->imagePosition.y, 0u);
+    CHECK_EQ(tile->imageSize.x, 192u);
+    CHECK_EQ(tile->imageSize.y, 128u);
+}
+
 }  // namespace
 
 int main()
@@ -300,6 +328,8 @@ int main()
     testResolvingPaths();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTextObjects();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testImageCollectionTiles();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
 
 #if defined(PAUSE_AT_END)

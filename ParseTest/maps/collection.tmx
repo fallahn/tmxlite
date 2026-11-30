@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="4" height="4" tilewidth="64" tileheight="64" infinite="0" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" name="collection" tilewidth="192" tileheight="192" tilecount="2" columns="0">
+  <grid orientation="orthogonal" width="1" height="1"/>
+  <tile id="0" x="64" y="128" width="128" height="192">
+   <image source="../images/tilemap/tileset.png" width="384" height="448"/>
+  </tile>
+  <tile id="1">
+   <image source="../images/tilemap/tileset02.png" width="192" height="128"/>
+  </tile>
+ </tileset>
+ <layer id="1" name="Tiles" width="4" height="4">
+  <data encoding="csv">
+1,0,0,0,
+0,0,0,0,
+0,0,2,0,
+0,0,0,0
+</data>
+ </layer>
+</map>
