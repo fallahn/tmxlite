@@ -317,6 +317,41 @@ void testImageCollectionTiles()
     CHECK_EQ(tile->imageSize.y, 128u);
 }
 
+void testTerrainCorners()
+{
+    tmx::Map map;
+    if (!map.load("maps/terrain.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/terrain.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    const auto& tileset = map.getTilesets()[0];
+
+    //Tiled writes the four corners separated by commas
+    //and leaves a corner without terrain empty
+    const std::array<std::array<std::int32_t, 4u>, 7u> expected =
+    {{
+        {{ 0, -1, -1, -1 }},
+        {{ -1, 0, -1, -1 }},
+        {{ -1, -1, 0, -1 }},
+        {{ -1, -1, -1, 0 }},
+        {{ 10, 10, 11, 11 }},
+        {{ -1, 11, -1, 10 }},
+        {{ 1, 1, 1, 1 }},
+    }};
+
+    for (auto i = 0u; i < expected.size(); ++i)
+    {
+        const auto* tile = tileset.getTile(i + 1);
+        CHECK_EQ(tile != nullptr, true);
+        for (auto j = 0u; j < 4u; ++j)
+        {
+            CHECK_EQ(tile->terrainIndices[j], expected[i][j]);
+        }
+    }
+}
+
 }  // namespace
 
 int main()
@@ -330,6 +365,8 @@ int main()
     testTextObjects();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testImageCollectionTiles();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testTerrainCorners();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
 
 #if defined(PAUSE_AT_END)

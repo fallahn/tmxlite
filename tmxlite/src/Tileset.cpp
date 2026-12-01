@@ -347,32 +347,29 @@ void Tileset::parseTileNode(const pugi::xml_node& node, Map* map)
     Tile& tile = newTile(node.attribute("id").as_int());
     if (node.attribute("terrain"))
     {
+        //Tiled writes the terrain of the four corners separated by
+        //commas and leaves a corner without terrain empty, eg ",,0,"
         std::string data = node.attribute("terrain").as_string();
-        bool lastWasChar = true;
-        std::size_t idx = 0u;
-        for (auto i = 0u; i < data.size() && idx < tile.terrainIndices.size(); ++i)
+        std::size_t start = 0u;
+        for (auto& corner : tile.terrainIndices)
         {
-            if (isdigit(data[i]))
+            corner = -1;
+            if (start > data.size())
             {
-                tile.terrainIndices[idx++] = std::atoi(&data[i]);
-                lastWasChar = false;
+                continue;
             }
-            else
+
+            auto end = data.find(',', start);
+            if (end == std::string::npos)
             {
-                if (!lastWasChar)
-                {
-                    lastWasChar = true;
-                }
-                else
-                {
-                    tile.terrainIndices[idx++] = -1;
-                    lastWasChar = false;
-                }
+                end = data.size();
             }
-        }
-        if (lastWasChar)
-        {
-            tile.terrainIndices[idx] = -1;
+
+            if (end > start)
+            {
+                corner = std::atoi(data.c_str() + start);
+            }
+            start = end + 1;
         }
     }
 
