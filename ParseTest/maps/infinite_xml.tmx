@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="1" nextlayerid="2" nextobjectid="1">
+ <editorsettings>
+  <chunksize width="4" height="4"/>
+ </editorsettings>
+ <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" tilecount="672" columns="24">
+  <image source="../images/tilemap/tileset.png" width="384" height="448"/>
+ </tileset>
+ <layer id="1" name="Tiles" width="30" height="20">
+  <data>
+   <chunk x="-4" y="0" width="4" height="4">
+    <tile gid="1"/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile gid="2147483650"/>
+   </chunk>
+   <chunk x="0" y="4" width="4" height="4">
+    <tile/>
+    <tile/>
+    <tile gid="1073741828"/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile gid="3"/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+    <tile/>
+   </chunk>
+  </data>
+ </layer>
+</map>

@@ -352,6 +352,41 @@ void testTerrainCorners()
     }
 }
 
+void testUnencodedChunks()
+{
+    tmx::Map map;
+    if (!map.load("maps/infinite_xml.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/infinite_xml.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    //Tiled writes the chunks of an infinite map with <tile> elements
+    //when the layer format is XML
+    const auto& layer = map.getLayers()[0]->getLayerAs<tmx::TileLayer>();
+    CHECK_EQ(layer.getTiles().size(), 0u);
+
+    const auto& chunks = layer.getChunks();
+    CHECK_EQ(chunks.size(), 2u);
+
+    CHECK_EQ(chunks[0].position.x, -4);
+    CHECK_EQ(chunks[0].position.y, 0);
+    CHECK_EQ(chunks[0].size.x, 4);
+    CHECK_EQ(chunks[0].size.y, 4);
+    CHECK_EQ(chunks[0].tiles.size(), 16u);
+    CHECK_EQ(chunks[0].tiles[0].ID, 1u);
+    CHECK_EQ(chunks[0].tiles[1].ID, 0u);
+    CHECK_EQ(chunks[0].tiles[15].ID, 2u);
+    CHECK_EQ(int(chunks[0].tiles[15].flipFlags), int(tmx::TileLayer::FlipFlag::Horizontal));
+
+    CHECK_EQ(chunks[1].position.x, 0);
+    CHECK_EQ(chunks[1].position.y, 4);
+    CHECK_EQ(chunks[1].tiles.size(), 16u);
+    CHECK_EQ(chunks[1].tiles[2].ID, 4u);
+    CHECK_EQ(int(chunks[1].tiles[2].flipFlags), int(tmx::TileLayer::FlipFlag::Vertical));
+    CHECK_EQ(chunks[1].tiles[9].ID, 3u);
+}
+
 }  // namespace
 
 int main()
@@ -367,6 +402,8 @@ int main()
     testImageCollectionTiles();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTerrainCorners();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testUnencodedChunks();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
 
 #if defined(PAUSE_AT_END)
