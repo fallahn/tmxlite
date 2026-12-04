@@ -387,6 +387,40 @@ void testUnencodedChunks()
     CHECK_EQ(chunks[1].tiles[9].ID, 3u);
 }
 
+void testTilesetWithoutColumns()
+{
+    tmx::Map map;
+    if (!map.load("maps/no_columns.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/no_columns.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    //Tiled before 0.15 writes tilecount but not columns,
+    //so the columns come from the image width
+    const auto& tilesets = map.getTilesets();
+    CHECK_EQ(tilesets.size(), 2u);
+    CHECK_EQ(tilesets[0].getColumnCount(), 24u);
+    CHECK_EQ(tilesets[1].getColumnCount(), 21u);
+
+    const auto* tile = tilesets[0].getTile(26);
+    CHECK_EQ(tile != nullptr, true);
+    CHECK_EQ(tile->imagePosition.x, 16u);
+    CHECK_EQ(tile->imagePosition.y, 16u);
+
+    //a tile with properties is parsed before the missing tiles are created
+    tile = tilesets[1].getTile(695);
+    CHECK_EQ(tile != nullptr, true);
+    CHECK_EQ(tile->properties.size(), 1u);
+    CHECK_EQ(tile->imagePosition.x, 19u);
+    CHECK_EQ(tile->imagePosition.y, 19u);
+
+    tile = tilesets[1].getTile(696);
+    CHECK_EQ(tile != nullptr, true);
+    CHECK_EQ(tile->imagePosition.x, 37u);
+    CHECK_EQ(tile->imagePosition.y, 19u);
+}
+
 }  // namespace
 
 int main()
@@ -404,6 +438,8 @@ int main()
     testTerrainCorners();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testUnencodedChunks();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testTilesetWithoutColumns();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
 
 #if defined(PAUSE_AT_END)
