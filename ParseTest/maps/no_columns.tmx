@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="4" height="4" tilewidth="16" tileheight="16" nextobjectid="1">
+ <tileset firstgid="1" name="no spacing" tilewidth="16" tileheight="16" tilecount="672">
+  <image source="../images/tilemap/tileset.png" width="384" height="448"/>
+ </tileset>
+ <tileset firstgid="673" name="spacing and margin" tilewidth="16" tileheight="16" spacing="2" margin="1" tilecount="504">
+  <image source="../images/tilemap/tileset.png" width="384" height="448"/>
+  <tile id="22">
+   <properties>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+ </tileset>
+ <layer name="Tile Layer 1" width="4" height="4">
+  <data encoding="csv">
+1,2,3,4,
+25,26,27,28,
+673,674,695,696,
+0,0,0,0
+</data>
+ </layer>
+</map>

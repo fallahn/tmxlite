@@ -210,6 +210,13 @@ bool Tileset::parse(pugi::xml_node node, Map* map)
                 m_imageSize.x = childNode.attribute("width").as_int();
                 m_imageSize.y = childNode.attribute("height").as_int();
             }
+
+            //Tiled before 0.15 doesn't write the columns attribute,
+            //so work it out from the image width the same way Tiled does
+            if (!node.attribute("columns") && m_imageSize.x + m_spacing > m_margin)
+            {
+                m_columnCount = (m_imageSize.x - m_margin + m_spacing) / (m_tileSize.x + m_spacing);
+            }
         }
         else if (name == "tileoffset")
         {
@@ -474,8 +481,11 @@ void Tileset::createMissingTile(std::uint32_t ID)
     tile.imagePath = m_imagePath;
     tile.imageSize = m_tileSize;
 
-    std::uint32_t rowIndex = ID % m_columnCount;
-    std::uint32_t columnIndex = ID / m_columnCount;
-    tile.imagePosition.x = m_margin + rowIndex * (m_tileSize.x + m_spacing);
-    tile.imagePosition.y = m_margin + columnIndex * (m_tileSize.y + m_spacing);
+    if (m_columnCount != 0)
+    {
+        std::uint32_t rowIndex = ID % m_columnCount;
+        std::uint32_t columnIndex = ID / m_columnCount;
+        tile.imagePosition.x = m_margin + rowIndex * (m_tileSize.x + m_spacing);
+        tile.imagePosition.y = m_margin + columnIndex * (m_tileSize.y + m_spacing);
+    }
 }
