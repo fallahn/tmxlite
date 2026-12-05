@@ -421,6 +421,29 @@ void testTilesetWithoutColumns()
     CHECK_EQ(tile->imagePosition.y, 19u);
 }
 
+void testReloadingMap()
+{
+    tmx::Map map;
+    CHECK_EQ(map.load("maps/infinite_xml.tmx"), true);
+    CHECK_EQ(map.isInfinite(), true);
+
+    //maps saved before Tiled 1.1 have no infinite attribute
+    CHECK_EQ(map.load("maps/platform.tmx"), true);
+    CHECK_EQ(map.isInfinite(), false);
+    CHECK_EQ(map.getClass(), std::string("TestMapClass"));
+
+    //a failed load leaves nothing from the previous map
+    CHECK_EQ(map.load("maps/infinite_xml.tmx"), true);
+    CHECK_EQ(map.load("maps/does_not_exist.tmx"), false);
+    CHECK_EQ(map.isInfinite(), false);
+    CHECK_EQ(map.getVersion().upper, 0);
+    CHECK_EQ(map.getVersion().lower, 0);
+
+    CHECK_EQ(map.load("maps/platform.tmx"), true);
+    CHECK_EQ(map.load("maps/does_not_exist.tmx"), false);
+    CHECK_EQ(map.getClass(), std::string());
+}
+
 }  // namespace
 
 int main()
@@ -440,6 +463,8 @@ int main()
     testUnencodedChunks();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTilesetWithoutColumns();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testReloadingMap();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
 
 #if defined(PAUSE_AT_END)

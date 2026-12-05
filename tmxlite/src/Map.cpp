@@ -317,13 +317,17 @@ bool Map::parseMapNode(const pugi::xml_node& mapNode)
 
 bool Map::reset()
 {
+    m_version = {};
+    m_class.clear();
     m_orientation = Orientation::None;
     m_renderOrder = RenderOrder::None;
+    m_infinite = false;
     m_tileCount = { 0u, 0u };
     m_tileSize = { 0u, 0u };
     m_hexSideLength = 0.f;
     m_staggerAxis = StaggerAxis::None;
     m_staggerIndex = StaggerIndex::None;
+    m_parallaxOrigin = {};
     m_backgroundColour = {};
     m_workingDirectory = "";
 
