@@ -139,7 +139,8 @@ void Object::parsePoints(const pugi::xml_node& node)
         std::stringstream stream(pointlist);
         std::vector<std::string> points;
         std::string pointstring;
-        while (std::getline(stream, pointstring, ' '))
+        //skips repeated, leading and trailing spaces
+        while (stream >> pointstring)
         {
             points.push_back(pointstring);
         }
@@ -159,6 +160,12 @@ void Object::parsePoints(const pugi::xml_node& node)
                 {
                     coordstream.ignore();
                 }
+            }
+
+            if (coords.size() < 2)
+            {
+                Logger::log("Skipped invalid point '" + points[i] + "' in polygon or polyline", Logger::Type::Warning);
+                continue;
             }
             m_points.emplace_back(coords[0], coords[1]);
         }

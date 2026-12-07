@@ -289,6 +289,38 @@ void testTextObjects()
     CHECK_EQ(objects[2].getText().colour, tmx::Colour(0, 255, 0, 128));
 }
 
+void testObjectPoints()
+{
+    tmx::Map map;
+    if (!map.load("maps/points.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/points.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    const auto& objects = map.getLayers()[0]->getLayerAs<tmx::ObjectGroup>().getObjects();
+    CHECK_EQ(objects.size(), 3u);
+
+    //repeated spaces between points are skipped
+    const auto& polygon = objects[0].getPoints();
+    CHECK_EQ(objects[0].getShape() == tmx::Object::Shape::Polygon, true);
+    CHECK_EQ(polygon.size(), 3u);
+    CHECK_EQ(polygon[1].x, 32.f);
+    CHECK_EQ(polygon[2].y, 32.f);
+
+    //so are leading and trailing spaces
+    const auto& polyline = objects[1].getPoints();
+    CHECK_EQ(polyline.size(), 2u);
+    CHECK_EQ(polyline[1].x, 16.f);
+    CHECK_EQ(polyline[1].y, 16.f);
+
+    //a point without a y coordinate is skipped
+    const auto& unpaired = objects[2].getPoints();
+    CHECK_EQ(unpaired.size(), 2u);
+    CHECK_EQ(unpaired[1].x, 32.f);
+    CHECK_EQ(unpaired[1].y, 32.f);
+}
+
 void testImageCollectionTiles()
 {
     tmx::Map map;
@@ -455,6 +487,8 @@ int main()
     testResolvingPaths();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTextObjects();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testObjectPoints();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testImageCollectionTiles();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;

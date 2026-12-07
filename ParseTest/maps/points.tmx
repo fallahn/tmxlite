@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="4" height="4" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="4">
+ <objectgroup id="1" name="Objects">
+  <object id="1" x="0" y="0">
+   <polygon points="0,0  32,0 32,32"/>
+  </object>
+  <object id="2" x="0" y="0">
+   <polyline points=" 0,0 16,16 "/>
+  </object>
+  <object id="3" x="0" y="0">
+   <polyline points="0,0 16 32,32"/>
+  </object>
+ </objectgroup>
+</map>
