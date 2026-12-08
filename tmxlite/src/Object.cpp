@@ -201,6 +201,10 @@ void Object::parseText(const pugi::xml_node& node)
     {
         m_textData.hAlign = Text::HAlign::Right;
     }
+    else if (alignment == "justify")
+    {
+        m_textData.hAlign = Text::HAlign::Justify;
+    }
 
     alignment = node.attribute("valign").as_string("top");
     if (alignment == "top")

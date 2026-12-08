@@ -281,12 +281,15 @@ void testTextObjects()
     }
 
     const auto& objects = map.getLayers()[0]->getLayerAs<tmx::ObjectGroup>().getObjects();
-    CHECK_EQ(objects.size(), 3u);
+    CHECK_EQ(objects.size(), 4u);
 
     //Tiled omits the color attribute when the text is black
     CHECK_EQ(objects[0].getText().colour, tmx::Colour(0, 0, 0, 255));
     CHECK_EQ(objects[1].getText().colour, tmx::Colour(255, 0, 0, 255));
     CHECK_EQ(objects[2].getText().colour, tmx::Colour(0, 255, 0, 128));
+
+    CHECK_EQ(objects[0].getText().hAlign == tmx::Text::HAlign::Left, true);
+    CHECK_EQ(objects[3].getText().hAlign == tmx::Text::HAlign::Justify, true);
 }
 
 void testObjectPoints()

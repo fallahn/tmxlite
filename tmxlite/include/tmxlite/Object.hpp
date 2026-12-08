@@ -60,7 +60,7 @@ namespace tmx
 
         enum class HAlign
         {
-            Left, Centre, Right
+            Left, Centre, Right, Justify
         }hAlign = HAlign::Left;
 
         enum class VAlign
