@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="5">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="6">
  <objectgroup id="1" name="Text">
   <object id="1" name="default colour" x="0" y="0" width="96" height="32">
    <text>Black</text>
@@ -12,6 +12,9 @@
   </object>
   <object id="4" name="justified" x="0" y="96" width="96" height="64">
    <text wrap="1" halign="justify">Justified text that wraps</text>
+  </object>
+  <object id="5" name="serif" x="0" y="160" width="96" height="32">
+   <text fontfamily="DejaVu Serif">Serif</text>
   </object>
  </objectgroup>
 </map>
