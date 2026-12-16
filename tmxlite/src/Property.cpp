@@ -148,7 +148,9 @@ void Property::parse(const pugi::xml_node& node, bool isObjectTypes)
     }
     else if (attribData == "color")
     {
-        m_colourValue = colourFromString(node.attribute(valueAttribute).as_string("#FFFFFFFF"));
+        //Tiled writes an empty value when no colour has been picked
+        const std::string colourString = node.attribute(valueAttribute).as_string("#FFFFFFFF");
+        m_colourValue = colourString.empty() ? Colour(0, 0, 0, 0) : colourFromString(colourString);
         m_type = Type::Colour;
         return;
     }

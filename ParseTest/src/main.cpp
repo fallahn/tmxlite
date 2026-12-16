@@ -296,6 +296,25 @@ void testTextObjects()
     CHECK_EQ(objects[4].getText().fontFamily, std::string("DejaVu Serif"));
 }
 
+void testColourProperties()
+{
+    tmx::Map map;
+    if (!map.load("maps/colour_properties.tmx"))
+    {
+        std::cout << "FAIL: could not load maps/colour_properties.tmx" << std::endl;
+        throw TestFailure();
+    }
+
+    const auto& properties = map.getProperties();
+    CHECK_EQ(properties.size(), 3u);
+    CHECK_EQ(properties[0].getColourValue(), tmx::Colour(0x11, 0x22, 0x33, 0xff));
+    CHECK_EQ(properties[1].getColourValue(), tmx::Colour(0xff, 0, 0, 0x80));
+
+    //Tiled writes an empty value for a colour property with no colour picked
+    CHECK_EQ(properties[2].getType() == tmx::Property::Type::Colour, true);
+    CHECK_EQ(properties[2].getColourValue(), tmx::Colour(0, 0, 0, 0));
+}
+
 void testObjectPoints()
 {
     tmx::Map map;
@@ -494,6 +513,8 @@ int main()
     testResolvingPaths();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTextObjects();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testColourProperties();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testObjectPoints();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;

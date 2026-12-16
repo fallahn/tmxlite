@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="1">
+ <properties>
+  <property name="set" type="color" value="#ff112233"/>
+  <property name="translucent" type="color" value="#80ff0000"/>
+  <property name="unset" type="color" value=""/>
+ </properties>
+ <objectgroup id="1" name="Objects"/>
+</map>

@@ -115,7 +115,8 @@ namespace tmx
         const std::string& getStringValue() const { assert(m_type == Type::String); return m_stringValue; }
 
         /*!
-        \brief Returns the property's value as a Colour struct
+        \brief Returns the property's value as a Colour struct.
+        A colour property with no colour picked in Tiled is transparent black.
         */
         const Colour& getColourValue() const { assert(m_type == Type::Colour); return m_colourValue; }
 
