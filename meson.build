@@ -1,5 +1,5 @@
 project('tmxlite', 'cpp', 'c',
-  version: '1.4.5',
+  version: '1.5.0',
   meson_version: '>=1.0.0',  # Earliest modern release that supports oldest supported Python (3.11)
   default_options: [
     'buildtype=release',
