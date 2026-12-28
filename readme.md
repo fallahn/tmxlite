@@ -58,7 +58,7 @@ tmxlite uses [pugixml](https://pugixml.org/) and [miniz](https://github.com/rich
 
 ***
 
-(c)Matt Marchant & contributors 2016 - 2025
+(c)Matt Marchant & contributors 2016 - 2026
 https://trederiagames.com
 
 tmxlite - Zlib license.
