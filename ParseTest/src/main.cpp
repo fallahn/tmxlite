@@ -214,20 +214,8 @@ void checkEqImpl(const char* expr1, T1&& v1, const char* expr2, T2&& v2, const c
 
 #define CHECK_EQ(a, b) checkEqImpl(#a, (a), #b, (b), __FILE__, __LINE__)
 
-struct RevertWindowsPathHandling
-{
-    bool oldValue = tmx::enableWindowsPathHandling;
-    ~RevertWindowsPathHandling()
-    {
-        tmx::enableWindowsPathHandling = oldValue;
-    }
-};
-
 void testResolvingPaths()
 {
-    RevertWindowsPathHandling revertWindowsPathHandling;
-    tmx::enableWindowsPathHandling = true;
-
     CHECK_EQ(tmx::resolveFilePath("a/b/c", "A/B/C"), "A/B/C/a/b/c");
     CHECK_EQ(tmx::resolveFilePath("a/b/c/", "A/B/C"), "A/B/C/a/b/c");
     CHECK_EQ(tmx::resolveFilePath("a/b/c", "A/B/C/"), "A/B/C/a/b/c");
@@ -264,11 +252,35 @@ void testResolvingPaths()
     CHECK_EQ(tmx::resolveFilePath("/a/../b/c", "A/B/C"), "/b/c");
     CHECK_EQ(tmx::resolveFilePath("/a/../../b/c", "A/B/C"), "/../b/c");  // "/b/c" would also be valid but not worth handling this weird case IMO
 
-    CHECK_EQ(tmx::resolveFilePath("C:/a/../b/c", "A/B/C"), "C:/b/c");
-    CHECK_EQ(tmx::resolveFilePath("a/../b/c", "C:/A/B/C"), "C:/A/B/C/b/c");
-    CHECK_EQ(tmx::resolveFilePath("C:/a/../b/c", "C:/A/B/C"), "C:/b/c");
+    if (tmx::enableWindowsPathHandling)
+    {
+        CHECK_EQ(tmx::resolveFilePath("C:/a/../b/c", "A/B/C"), "C:/b/c");
+        CHECK_EQ(tmx::resolveFilePath("a/../b/c", "C:/A/B/C"), "C:/A/B/C/b/c");
+        CHECK_EQ(tmx::resolveFilePath("C:/a/../b/c", "C:/A/B/C"), "C:/b/c");
 
-    CHECK_EQ(tmx::resolveFilePath("a\\..\\b\\c", "C:\\A\\B\\..\\C"), "C:/A/C/b/c");
+        CHECK_EQ(tmx::resolveFilePath("a\\..\\b\\c", "C:\\A\\B\\..\\C"), "C:/A/C/b/c");
+    }
+}
+
+void testGettingFilePath()
+{
+    CHECK_EQ(tmx::getFilePath("a/b/c.tmx"), "a/b/");
+    CHECK_EQ(tmx::getFilePath("c.tmx"), "");
+    CHECK_EQ(tmx::getFilePath("a/b\\c/d.tmx"), "a/b\\c/");
+
+    if (tmx::enableWindowsPathHandling)
+    {
+        //the last separator counts, whichever kind it is
+        CHECK_EQ(tmx::getFilePath("a\\b\\c.tmx"), "a\\b\\");
+        CHECK_EQ(tmx::getFilePath("C:\\a\\b/c/d.tmx"), "C:\\a\\b/c/");
+        CHECK_EQ(tmx::getFilePath("a/b\\c.tmx"), "a/b\\");
+    }
+    else
+    {
+        //a backslash is part of the file name on other platforms
+        CHECK_EQ(tmx::getFilePath("a/b\\c.tmx"), "a/");
+        CHECK_EQ(tmx::getFilePath("a\\b.tmx"), "");
+    }
 }
 
 void testTextObjects()
@@ -511,6 +523,8 @@ int main()
     testLoadTilesetWithoutMap();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testResolvingPaths();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testGettingFilePath();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTextObjects();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;

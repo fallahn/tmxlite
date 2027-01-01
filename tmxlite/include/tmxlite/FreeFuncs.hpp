@@ -175,9 +175,13 @@ namespace tmx
     void joinStringInto(const std::vector<std::string>& parts, char sep, std::string* out);
 
     /*!
-    \brief Defaults to true only on Windows. May be changed for unit testing.
+    \brief True only on Windows, where paths may also use '\\' and drive letters.
     */
-    extern TMXLITE_CONSTINIT bool enableWindowsPathHandling;
+#ifdef _WIN32
+    static constexpr bool enableWindowsPathHandling = true;
+#else
+    static constexpr bool enableWindowsPathHandling = false;
+#endif
 
     /*!
     \brief Returns whether 'path' is absolute, and optionally writes its
@@ -198,25 +202,14 @@ namespace tmx
         //TODO this doesn't actually check that there is a file at the
         //end of the path, or that it's even a valid path...
 
-        static auto searchFunc = [](const char separator, const std::string& path)->std::string
+        //Windows paths may mix both separators, so look for the last of either
+        std::size_t i = path.find_last_of(enableWindowsPathHandling ? "/\\" : "/");
+        if (i != std::string::npos)
         {
-            std::size_t i = path.rfind(separator, path.length());
-            if (i != std::string::npos)
-            {
-                return(path.substr(0, i + 1));
-            }
-
-            return "";
-        };
-
-
-        if (enableWindowsPathHandling)
-        {
-            std::string retVal = searchFunc('\\', path);
-            if (!retVal.empty()) return retVal;
+            return path.substr(0, i + 1);
         }
 
-        return searchFunc('/', path);
+        return "";
     }
 
     /*!

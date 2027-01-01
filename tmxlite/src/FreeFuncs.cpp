@@ -166,12 +166,6 @@ void tmx::joinStringInto(const std::vector<std::string>& parts, char sep, std::s
     }
 }
 
-#ifdef _WIN32
-TMXLITE_CONSTINIT bool tmx::enableWindowsPathHandling = true;
-#else
-TMXLITE_CONSTINIT bool tmx::enableWindowsPathHandling = false;
-#endif
-
 bool tmx::isAbsoluteFilePath(const std::string& path, std::string* prefix)
 {
     if (path.empty())
