@@ -175,9 +175,13 @@ namespace tmx
     void joinStringInto(const std::vector<std::string>& parts, char sep, std::string* out);
 
     /*!
-    \brief Defaults to true only on Windows. May be changed for unit testing.
+    \brief True only on Windows, where paths may also use '\\' and drive letters.
     */
-    extern TMXLITE_CONSTINIT bool enableWindowsPathHandling;
+#ifdef _WIN32
+    static constexpr bool enableWindowsPathHandling = true;
+#else
+    static constexpr bool enableWindowsPathHandling = false;
+#endif
 
     /*!
     \brief Returns whether 'path' is absolute, and optionally writes its
