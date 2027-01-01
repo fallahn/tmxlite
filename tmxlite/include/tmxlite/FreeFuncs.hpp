@@ -198,25 +198,14 @@ namespace tmx
         //TODO this doesn't actually check that there is a file at the
         //end of the path, or that it's even a valid path...
 
-        static auto searchFunc = [](const char separator, const std::string& path)->std::string
+        //Windows paths may mix both separators, so look for the last of either
+        std::size_t i = path.find_last_of(enableWindowsPathHandling ? "/\\" : "/");
+        if (i != std::string::npos)
         {
-            std::size_t i = path.rfind(separator, path.length());
-            if (i != std::string::npos)
-            {
-                return(path.substr(0, i + 1));
-            }
-
-            return "";
-        };
-
-
-        if (enableWindowsPathHandling)
-        {
-            std::string retVal = searchFunc('\\', path);
-            if (!retVal.empty()) return retVal;
+            return path.substr(0, i + 1);
         }
 
-        return searchFunc('/', path);
+        return "";
     }
 
     /*!

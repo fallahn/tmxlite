@@ -271,6 +271,26 @@ void testResolvingPaths()
     CHECK_EQ(tmx::resolveFilePath("a\\..\\b\\c", "C:\\A\\B\\..\\C"), "C:/A/C/b/c");
 }
 
+void testGettingFilePath()
+{
+    RevertWindowsPathHandling revertWindowsPathHandling;
+    tmx::enableWindowsPathHandling = true;
+
+    CHECK_EQ(tmx::getFilePath("a/b/c.tmx"), "a/b/");
+    CHECK_EQ(tmx::getFilePath("a\\b\\c.tmx"), "a\\b\\");
+    CHECK_EQ(tmx::getFilePath("c.tmx"), "");
+
+    //the last separator counts, whichever kind it is
+    CHECK_EQ(tmx::getFilePath("C:\\a\\b/c/d.tmx"), "C:\\a\\b/c/");
+    CHECK_EQ(tmx::getFilePath("a/b\\c/d.tmx"), "a/b\\c/");
+    CHECK_EQ(tmx::getFilePath("a/b\\c.tmx"), "a/b\\");
+
+    //a backslash is part of the file name on other platforms
+    tmx::enableWindowsPathHandling = false;
+    CHECK_EQ(tmx::getFilePath("a/b\\c.tmx"), "a/");
+    CHECK_EQ(tmx::getFilePath("a\\b.tmx"), "");
+}
+
 void testTextObjects()
 {
     tmx::Map map;
@@ -511,6 +531,8 @@ int main()
     testLoadTilesetWithoutMap();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testResolvingPaths();
+    std::cout << std::endl << "------------------------------" << std::endl << std::endl;
+    testGettingFilePath();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
     testTextObjects();
     std::cout << std::endl << "------------------------------" << std::endl << std::endl;
